@@ -1,0 +1,48 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const imgSrc = baseUrl('/assets/ecsstatic.svg');
+---
+
+<section class='am-hero-text'>
+  <h2 class='am-h2 font-effect-outline'>
+    20 Projects With eCSStatic <img src={imgSrc} alt='ecsstatic logo' />
+  </h2>
+</section>
+
+<style>
+  .am-hero-text {
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+
+    h2 {
+      padding: 2vmax;
+      letter-spacing: 0.5vmax;
+      font-size: 2.8vmax;
+      background-clip: text;
+      max-width: 80%;
+      text-align: center;
+      animation: rotado 1s ease-in-out both;
+
+      img {
+        width: 4vmax;
+        display: inline-flex;
+        transform: translateY(0.7vmax);
+        margin-left: 0.3vmax;
+      }
+    }
+  }
+
+  @keyframes rotado {
+    0% {
+      transform: translateZ(-300px);
+    }
+    100% {
+      transform: translateZ(0px);
+    }
+  }
+</style>

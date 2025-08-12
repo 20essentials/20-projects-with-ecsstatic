@@ -1,0 +1,368 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const NUM_OF_CIRCLES = 20;
+
+const arrayOfSliders = [
+  {
+    title: 'MTM',
+    repo: 'https://github.com/20essentials/project-000-384',
+    web: 'https://20essentials.github.io/project-000-384/',
+    localImage: '/assets/n384.avif',
+    id: '001'
+  },
+  {
+    title: 'Ret',
+    repo: 'https://github.com/20essentials/project-000-394',
+    web: 'https://20essentials.github.io/project-000-394/',
+    localImage: '/assets/n394.avif',
+    id: '002'
+  },
+  {
+    title: 'Neon',
+    repo: 'https://github.com/20essentials/project-000-401',
+    web: 'https://20essentials.github.io/project-000-401/',
+    localImage: '/assets/n401.avif',
+    id: '003'
+  },
+  {
+    title: 'Product Card Design',
+    repo: 'https://github.com/20essentials/project-000-421',
+    web: 'https://20essentials.github.io/project-000-421/',
+    localImage: '/assets/n421.avif',
+    id: '004'
+  },
+  {
+    title: 'Disruption',
+    repo: 'https://github.com/20essentials/project-000-426',
+    web: 'https://20essentials.github.io/project-000-426/',
+    localImage: '/assets/n426.avif',
+    id: '005'
+  },
+  {
+    title: 'Noise',
+    repo: 'https://github.com/20essentials/project-000-428',
+    web: 'https://20essentials.github.io/project-000-428/',
+    localImage: '/assets/n428.avif',
+    id: '006'
+  },
+  {
+    title: 'Curve Header',
+    repo: 'https://github.com/20essentials/project-000-435',
+    web: 'https://20essentials.github.io/project-000-435/',
+    localImage: '/assets/n435.avif',
+    id: '007'
+  },
+  {
+    title: 'Chiqui Chiqui',
+    repo: 'https://github.com/20essentials/project-000-439',
+    web: 'https://20essentials.github.io/project-000-439/',
+    localImage: '/assets/n439.avif',
+    id: '008'
+  },
+  {
+    title: 'LBroth',
+    repo: 'https://github.com/20essentials/project-000-408',
+    web: 'https://20essentials.github.io/project-000-408/',
+    localImage: '/assets/n408.avif',
+    id: '009'
+  },
+  {
+    title: 'Multix',
+    repo: 'https://github.com/20essentials/project-000-441',
+    web: 'https://20essentials.github.io/project-000-441/',
+    localImage: '/assets/n441.avif',
+    id: '010'
+  },
+  {
+    title: 'Snit',
+    repo: 'https://github.com/20essentials/project-000-446',
+    web: 'https://20essentials.github.io/project-000-446/',
+    localImage: '/assets/n446.avif',
+    id: '011'
+  },
+  {
+    title: 'Tupla',
+    repo: 'https://github.com/20essentials/project-000-451',
+    web: 'https://20essentials.github.io/project-000-451/',
+    localImage: '/assets/n451.avif',
+    id: '012'
+  },
+  {
+    title: 'Endless',
+    repo: 'https://github.com/20essentials/project-000-456',
+    web: 'https://20essentials.github.io/project-000-456/',
+    localImage: '/assets/n456.avif',
+    id: '013'
+  },
+  {
+    title: 'Lunt',
+    repo: 'https://github.com/20essentials/project-000-461',
+    web: 'https://20essentials.github.io/project-000-461/',
+    localImage: '/assets/n461.avif',
+    id: '014'
+  },
+  {
+    title: 'Estrellas',
+    repo: 'https://github.com/20essentials/project-000-475',
+    web: 'https://20essentials.github.io/project-000-475/',
+    localImage: '/assets/n475.avif',
+    id: '015'
+  },
+  {
+    title: 'Standalon',
+    repo: 'https://github.com/20essentials/project-000-414',
+    web: 'https://20essentials.github.io/project-000-414/',
+    localImage: '/assets/n414.avif',
+    id: '016'
+  },
+  {
+    title: 'Ts Noise',
+    repo: 'https://github.com/20essentials/project-000-482',
+    web: 'https://20essentials.github.io/project-000-482/',
+    localImage: '/assets/n482.avif',
+    id: '017'
+  },
+  {
+    title: 'Angu',
+    repo: 'https://github.com/20essentials/project-000-466',
+    web: 'https://20essentials.github.io/project-000-466/',
+    localImage: '/assets/n466.avif',
+    id: '018'
+  },
+  {
+    title: 'Star Butef',
+    repo: 'https://github.com/20essentials/project-000-489',
+    web: 'https://20essentials.github.io/project-000-489/',
+    localImage: '/assets/n489.avif',
+    id: '019'
+  },
+  {
+    title: 'Rotador',
+    repo: 'https://github.com/20essentials/project-000-496',
+    web: 'https://20essentials.github.io/project-000-496/',
+    localImage: '/assets/n496.avif',
+    id: '020'
+  }
+];
+---
+
+<main>
+  <div class='slides-container'>
+    <div class='slides-inner'>
+      {
+        arrayOfSliders.map((props, i) => (
+          <div class='slide' data-anchor={props.repo}>
+            <img
+              class='am-img-of-slide'
+              src={baseUrl(props.localImage)}
+              draggable='false'
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class='controls'>
+    <button id='prevButton'>
+      <img src={baseUrl('/assets/arrow.png')} alt='ArrowLogo' />
+    </button>
+    <button id='nextButton'>
+      <img class='next' src={baseUrl('/assets/arrow.png')} alt='ArrowLogo' />
+    </button>
+  </div>
+</main>
+
+<style>
+  .controls {
+    padding: 1vmax;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 10vh;
+    display: flex;
+    place-content: center;
+    gap: 1vmax;
+
+    button {
+      cursor: pointer;
+
+      img {
+        width: 3vmax;
+        transform: rotate(15deg);
+
+        &.next {
+          transform: rotate(-15deg) scaleX(-1);
+        }
+      }
+    }
+  }
+
+  main {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .slides-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex: 1;
+    height: 90vh;
+  }
+
+  .slide {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-width: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      object-fit: cover;
+    }
+  }
+
+  .slides-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import Draggable from 'gsap/Draggable';
+  import InertiaPlugin from 'gsap/InertiaPlugin';
+
+  const $ = <T extends Element = HTMLElement>(selector: string) =>
+    document.querySelector<T>(selector);
+  const $$ = <T extends Element = HTMLElement>(selector: string) =>
+    document.querySelectorAll<T>(selector);
+
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.slide')) {
+      const anchor = target.dataset.anchor;
+      window.open(anchor, '_blank');
+    }
+  })
+
+  const slides = $$('.slide');
+  const prevButton = $<HTMLButtonElement>('#prevButton');
+  const nextButton = $<HTMLButtonElement>('#nextButton');
+
+  const slideDelay = 1.5;
+  const slideDuration = 0.3;
+  const wrap = true;
+
+  const numSlides = slides.length;
+  const progressWrap = gsap.utils.wrap(0, 1);
+
+  gsap.set(slides, {
+    backgroundColor:
+      'random([red, blue, green, purple, orange, yellow, lime, pink])',
+    xPercent: (i: number) => i * 100
+  });
+
+  const wrapX = gsap.utils.wrap(-100, (numSlides - 1) * 100);
+  const timer = gsap.delayedCall(slideDelay, autoPlay);
+
+  function autoPlay() {
+    if (draggable.isPressed || draggable.isDragging || draggable.isThrowing) {
+      timer.restart(true);
+    } else {
+      animateSlides(-1);
+    }
+  }
+
+  const animation = gsap.to(slides, {
+    xPercent: `+=${numSlides * 100}`,
+    duration: 1,
+    ease: 'none',
+    paused: true,
+    repeat: -1,
+    modifiers: { xPercent: wrapX }
+  });
+
+  const proxy = document.createElement('div');
+  let slideAnimation = gsap.to({}, {});
+  let slideWidth = 0;
+  let wrapWidth = 0;
+
+  const draggable = new Draggable(proxy, {
+    trigger: '.slides-container',
+    inertia: true,
+    onPress: updateDraggable,
+    onDrag: updateProgress,
+    onThrowUpdate: updateProgress,
+    snap: { x: snapX }
+  });
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  prevButton?.addEventListener('click', () => animateSlides(1));
+  nextButton?.addEventListener('click', () => animateSlides(-1));
+
+  function updateDraggable(this: Draggable) {
+    timer.restart(true);
+    slideAnimation.kill();
+    this.update();
+  }
+
+  function animateSlides(direction: number) {
+    timer.restart(true);
+    slideAnimation.kill();
+    const x = snapX(
+      (gsap.getProperty(proxy, 'x') as number) + direction * slideWidth
+    );
+    slideAnimation = gsap.to(proxy, {
+      x,
+      duration: slideDuration,
+      onUpdate: updateProgress
+    });
+  }
+
+  function snapX(value: number) {
+    const snapped = gsap.utils.snap(slideWidth, value);
+    return wrap
+      ? snapped
+      : gsap.utils.clamp(-slideWidth * (numSlides - 1), 0, snapped);
+  }
+
+  function updateProgress() {
+    animation.progress(
+      progressWrap((gsap.getProperty(proxy, 'x') as number) / wrapWidth)
+    );
+  }
+
+  function resize() {
+    const norm = (gsap.getProperty(proxy, 'x') as number) / wrapWidth || 0;
+    slideWidth = (slides[0] as HTMLElement).offsetWidth;
+    wrapWidth = slideWidth * numSlides;
+
+    if (!wrap) {
+      draggable.applyBounds({
+        minX: -slideWidth * (numSlides - 1),
+        maxX: 0
+      });
+    }
+
+    gsap.set(proxy, { x: norm * wrapWidth });
+    animateSlides(0);
+    slideAnimation.progress(1);
+  }
+</script>
