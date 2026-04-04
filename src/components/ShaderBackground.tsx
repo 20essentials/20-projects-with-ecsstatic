@@ -1,25 +1,14 @@
 "use client";
 
-import { useEffect, useRef,  } from "react";
+import { useEffect, useRef } from "react";
 
-/**
- * Valid blur sizes supported by Tailwind CSS.
- */
 export type BlurSize = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
-/**
- * @typedef {Object} HellBackgroundProps
- * @property {BlurSize} [backdropBlurAmount] - The size of the backdrop blur to apply.
- * @property {string} [className] - Additional CSS classes to apply to the container div.
- */
 interface HellBackgroundProps {
   backdropBlurAmount?: string;
   className?: string;
 }
 
-/**
- * A mapping from simplified blur size names to full Tailwind CSS backdrop-blur classes.
- */
 const blurClassMap: Record<BlurSize, string> = {
   none: "backdrop-blur-none",
   sm: "backdrop-blur-sm",
@@ -38,7 +27,6 @@ const vertexShaderSource = `
 `;
 
 const fragmentShaderSource = `
-
 #ifdef GL_ES
 precision mediump float;
 #endif
@@ -90,11 +78,9 @@ void main() {
 }
 `;
 
-
 function GradientBackground({
   backdropBlurAmount = "none",
   className = "",
-  //@ts-ignore
 }: HellBackgroundProps): JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -103,10 +89,7 @@ function GradientBackground({
     if (!canvas) return;
 
     const gl = canvas.getContext("webgl");
-    if (!gl) {
-      console.error("WebGL not supported");
-      return;
-    }
+    if (!gl) return;
 
     const compileShader = (type: number, source: string): WebGLShader | null => {
       const shader = gl.createShader(type);
@@ -114,7 +97,6 @@ function GradientBackground({
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        console.error("Shader compilation error:", gl.getShaderInfoLog(shader));
         gl.deleteShader(shader);
         return null;
       }
@@ -130,21 +112,13 @@ function GradientBackground({
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
-
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error("Program linking error:", gl.getProgramInfoLog(program));
-      return;
-    }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
     gl.useProgram(program);
 
     const positionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW
-    );
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
 
     const positionLocation = gl.getAttribLocation(program, "a_position");
     gl.enableVertexAttribArray(positionLocation);
@@ -156,8 +130,9 @@ function GradientBackground({
     let startTime = Date.now();
 
     const render = () => {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth * dpr;
+      const height = canvas.clientHeight * dpr;
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
@@ -170,32 +145,27 @@ function GradientBackground({
       requestAnimationFrame(render);
     };
 
-    function resize() {
+    const resize = () => {
       if (!canvas) return;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+    };
 
-    window.addEventListener('resize', resize);
-
-    resize()
-
+    window.addEventListener("resize", resize);
+    resize();
     render();
+
+    return () => window.removeEventListener("resize", resize);
   }, []);
 
-  const finalBlurClass = blurClassMap[backdropBlurAmount as BlurSize] || blurClassMap["sm"];
+  const finalBlurClass = blurClassMap[backdropBlurAmount as BlurSize] || blurClassMap.sm;
 
-return (
-  <div className={`w-full container-canvas max-w-screen h-full overflow-hidden bg-black dark:bg-black ${className}`}>
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full max-w-screen h-full overflow-hidden"
-      style={{ display: "block" }}
-    />
-    <div className={`absolute inset-0 ${finalBlurClass}`} />
-  </div>
-);
-
+  return (
+    <div className={`w-full container-canvas max-w-screen h-full overflow-hidden bg-black dark:bg-black ${className}`}>
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ display: "block" }} />
+      <div className={`absolute inset-0 ${finalBlurClass}`} />
+    </div>
+  );
 }
 
 export default GradientBackground;

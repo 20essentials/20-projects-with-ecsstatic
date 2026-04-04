@@ -144,7 +144,7 @@ const arrayOfSliders = [
     localImage: '/assets/n496.avif',
     id: '020'
   }
-];
+].toSorted(() => Math.random() - 0.5);
 ---
 
 <main>
@@ -206,6 +206,10 @@ const arrayOfSliders = [
     width: 100%;
     overflow: hidden;
     height: 100vh;
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      height: 50vh;
+    }
   }
 
   .slides-container {
@@ -258,7 +262,7 @@ const arrayOfSliders = [
       const anchor = target.dataset.anchor;
       window.open(anchor, '_blank');
     }
-  })
+  });
 
   const slides = $$('.slide');
   const prevButton = $<HTMLButtonElement>('#prevButton');

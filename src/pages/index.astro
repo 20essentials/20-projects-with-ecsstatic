@@ -7,6 +7,19 @@ import Layout from '@/layouts/Layout.astro';
 
 <Layout>
   <Background client:load />
-  <HeroText />
-  <Hero />
+  <section class='am-super-container'>
+    <HeroText />
+    <Hero />
+  </section>
 </Layout>
+
+<style>
+  .am-super-container {
+    width: 100%;
+    height: 200vh;
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      height: 100vh;
+    }
+  }
+</style>
